@@ -1,0 +1,26 @@
+# PhishGuard Custom Domain Whitelist
+# Add one domain per line. Blank lines and lines starting with '#' are ignored.
+
+google.com
+phishtank.com
+openphish.com
+virustotal.com
+github.com
+microsoft.com
+apple.com
+amazon.com
+paypal.com
+chatgpt.com
+openai.com
+claude.ai
+anthropic.com
+youtube.com
+linkedin.com
+facebook.com
+instagram.com
+x.com
+twitter.com
+netflix.com
+gmail.com
+googleusercontent.com
+mycustomtest.com

@@ -1,0 +1,281 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --bg-dark: #070b13;
+    --bg-card: rgba(22, 30, 49, 0.7);
+    --border-color: rgba(255, 255, 255, 0.08);
+    --text-primary: #f3f4f6;
+    --text-secondary: #9ca3af;
+    
+    --primary: #3b82f6;
+    --safe-color: #10b981;
+    --warn-color: #f59e0b;
+    --phish-color: #ef4444;
+}
+
+
+body {
+    width: 340px;
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    font-family: 'Outfit', sans-serif;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+/* Header */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--border-color);
+    background: rgba(11, 15, 25, 0.5);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+.logo span span {
+    background: linear-gradient(135deg, var(--primary), #a855f7);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.logo-icon {
+    color: var(--primary);
+    font-size: 1.1rem;
+}
+
+.version {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
+/* Container */
+.main-container {
+    padding: 1rem;
+}
+
+/* Target Box */
+.target-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 0.65rem 0.85rem;
+    margin-bottom: 1rem;
+}
+
+.domain-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.domain-info .label {
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+}
+
+.domain-info .domain-text {
+    font-size: 0.9rem;
+    font-weight: 500;
+    word-break: break-all;
+    margin-top: 0.1rem;
+}
+
+/* Verdict Section */
+.verdict-section {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    margin-bottom: 1.25rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 0.85rem;
+}
+
+.gauge-container {
+    position: relative;
+    width: 100px;
+    height: 100px;
+}
+
+.ring {
+    transform: rotate(-90deg);
+}
+
+.ring-bg {
+    stroke: rgba(255, 255, 255, 0.08);
+}
+
+#ring-progress {
+    stroke-dasharray: 264; /* 2 * PI * r (42) = 263.8 */
+    stroke-dashoffset: 264;
+    transition: stroke-dashoffset 0.8s ease-in-out;
+}
+
+.gauge-inner {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+.verdict-label-box {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.verdict-badge {
+    align-self: flex-start;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 0.2rem 0.75rem;
+    border-radius: 20px;
+}
+
+.verdict-badge.scanning { background: rgba(156, 163, 175, 0.1); color: var(--text-secondary); border: 1px solid var(--text-secondary); }
+.verdict-badge.safe { background: rgba(16, 185, 129, 0.1); color: var(--safe-color); border: 1px solid var(--safe-color); }
+.verdict-badge.suspicious { background: rgba(245, 158, 11, 0.1); color: var(--warn-color); border: 1px solid var(--warn-color); }
+.verdict-badge.phishing { background: rgba(239, 68, 68, 0.1); color: var(--phish-color); border: 1px solid var(--phish-color); }
+
+.verdict-desc {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+/* Confidence bars */
+.confidence-section {
+    margin-bottom: 1.25rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 0.85rem;
+}
+
+.section-title {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+    font-weight: 600;
+}
+
+.bar-row {
+    margin-bottom: 0.75rem;
+}
+
+.bar-row:last-child {
+    margin-bottom: 0;
+}
+
+.bar-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    margin-bottom: 0.2rem;
+}
+
+.bar-bg {
+    height: 5px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.bar-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--primary);
+    border-radius: 10px;
+    transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.bar-fill.safe { background: var(--safe-color); }
+.bar-fill.suspicious { background: var(--warn-color); }
+.bar-fill.phishing { background: var(--phish-color); }
+
+/* Flags List */
+.flags-section {
+    margin-bottom: 1.25rem;
+}
+
+.flags-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+.flags-list li {
+    font-size: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.text-success { color: var(--safe-color); }
+.text-warning { color: var(--warn-color); }
+.text-danger { color: var(--phish-color); }
+
+/* Buttons */
+.btn-report {
+    width: 100%;
+    background: linear-gradient(135deg, var(--primary), #a855f7);
+    color: #fff;
+    border: none;
+    outline: none;
+    border-radius: 8px;
+    padding: 0.65rem;
+    font-weight: 600;
+    font-family: 'Outfit', sans-serif;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    transition: transform 0.2s ease;
+}
+
+.btn-report:hover {
+    transform: translateY(-1px);
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 0.65rem;
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+    border-top: 1px solid var(--border-color);
+    background: rgba(11, 15, 25, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+}
+
+footer i {
+    color: var(--safe-color);
+}

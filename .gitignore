@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+*.spec
+
+# Virtual environments
+venv/
+.venv/
+env/
+.env/
+
+# Large data files (too big for GitHub free tier)
+backend/data/malicious_phish.csv
+backend/data/online-valid.json.gz
+backend/data/openphish-feed.txt
+
+# Trained ML model (regenerate with train_model.py)
+backend/models/phish_model.pkl
+backend/models/*.pkl
+backend/models/*.joblib
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+
+# Environment variables
+.env
+.env.local

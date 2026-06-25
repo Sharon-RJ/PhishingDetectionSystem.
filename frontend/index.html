@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhishGuard — AI-Powered Phishing Detection</title>
+    <meta name="description" content="PhishGuard uses ensemble ML models, real-time threat feeds, and visual AI to detect phishing and malicious websites instantly.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- ── Header ── -->
+    <header>
+        <div class="logo">
+            <i class="fa-solid fa-shield-halved logo-icon"></i>
+            Phish<span>Guard</span>
+        </div>
+        <nav class="nav-links">
+            <a href="#scanner" class="active"><i class="fa-solid fa-magnifying-glass"></i> <span>Scan</span></a>
+            <a href="#stats-section"><i class="fa-solid fa-chart-line"></i> <span>Stats</span></a>
+            <a href="#history-section"><i class="fa-solid fa-clock-rotate-left"></i> <span>History</span></a>
+        </nav>
+    </header>
+
+    <!-- ── Trust bar ── -->
+    <div class="trust-bar">
+        <div class="trust-item"><i class="fa-solid fa-circle-check"></i> Real-time Threat Intelligence</div>
+        <div class="trust-item"><i class="fa-solid fa-circle-check"></i> OpenPhish &amp; PhishTank Feeds</div>
+        <div class="trust-item"><i class="fa-solid fa-circle-check"></i> ML Ensemble Analysis</div>
+        <div class="trust-item"><i class="fa-solid fa-circle-check"></i> Visual Impersonation Detection</div>
+        <div class="trust-item"><i class="fa-solid fa-circle-check"></i> WHOIS Domain Intel</div>
+    </div>
+
+    <main class="container">
+
+        <!-- ── Hero ── -->
+        <section class="hero-section" id="scanner">
+            <div class="hero-label"><i class="fa-solid fa-bolt"></i> AI-Powered Security Platform</div>
+            <h1 class="hero-title">
+                Detect <em>Phishing</em> &amp; Threats<br>Before They Reach You
+            </h1>
+            <p class="hero-subtitle">
+                Analyze URLs and website screenshots using ensemble machine learning, live threat intelligence feeds, and visual brand impersonation detection — all in under a second.
+            </p>
+            <div class="hero-pills">
+                <span class="pill"><i class="fa-solid fa-microchip"></i> XGBoost + DistilBERT</span>
+                <span class="pill"><i class="fa-solid fa-eye"></i> Computer Vision AI</span>
+                <span class="pill"><i class="fa-solid fa-database"></i> 10K+ Domain Whitelist</span>
+                <span class="pill"><i class="fa-solid fa-shield-virus"></i> 300+ Live Threat Feeds</span>
+            </div>
+        </section>
+
+        <!-- ── Scanner Card ── -->
+        <section class="scanner-container">
+            <div class="scanner-card">
+
+                <!-- Tab Switcher -->
+                <div class="tab-switcher">
+                    <button class="tab-btn active" id="tab-url" onclick="switchTab('url')">
+                        <i class="fa-solid fa-link"></i> Analyze URL
+                    </button>
+                    <button class="tab-btn" id="tab-screenshot" onclick="switchTab('screenshot')">
+                        <i class="fa-solid fa-image"></i> Screenshot Analysis
+                    </button>
+                </div>
+
+                <!-- Tab: URL -->
+                <div class="tab-panel active" id="panel-url">
+                    <form id="scan-form">
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-globe input-icon"></i>
+                            <input
+                                type="text"
+                                id="url-input"
+                                placeholder="Paste a URL to analyze, e.g. https://example.com"
+                                autocomplete="off"
+                                spellcheck="false"
+                            >
+                            <button type="submit" class="btn-scan" id="btn-analyze-url">
+                                <i class="fa-solid fa-shield-halved"></i> Analyze
+                            </button>
+                        </div>
+                    </form>
+
+                    <div class="demo-links">
+                        <span>Quick examples:</span>
+                        <button class="demo-btn phishing" data-url="http://secure-paypal-login-verify.ru/signin">
+                            <i class="fa-solid fa-skull-crossbones"></i> Phishing Demo
+                        </button>
+                        <button class="demo-btn suspicious" data-url="http://verylongname-login-upgrade.tk/update">
+                            <i class="fa-solid fa-triangle-exclamation"></i> Suspicious Demo
+                        </button>
+                        <button class="demo-btn safe" data-url="https://www.google.com">
+                            <i class="fa-solid fa-circle-check"></i> Safe Demo
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tab: Screenshot -->
+                <div class="tab-panel" id="panel-screenshot">
+                    <form id="screenshot-form">
+                        <div class="screenshot-upload-zone" id="upload-zone">
+                            <i class="fa-solid fa-cloud-arrow-up upload-icon"></i>
+                            <p>Drag &amp; drop a website screenshot here, or <span class="browse-link">browse files</span></p>
+                            <p class="upload-hint">Supports PNG, JPG, WEBP · Detects brand impersonation (Google, PayPal, Microsoft, and more)</p>
+                            <input type="file" id="screenshot-input" accept="image/*" class="hidden">
+                            <div id="screenshot-preview-container" class="hidden">
+                                <img id="screenshot-preview" src="#" alt="Screenshot Preview">
+                                <button type="button" id="btn-remove-screenshot" class="btn-remove">
+                                    <i class="fa-solid fa-xmark"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="screenshot-url-wrapper hidden" id="screenshot-url-container">
+                            <div class="input-wrapper sub-input">
+                                <i class="fa-solid fa-link input-icon"></i>
+                                <input type="text" id="screenshot-url" placeholder="Enter the URL where this screenshot was taken (optional, improves accuracy)">
+                            </div>
+                        </div>
+
+                        <button type="submit" id="btn-analyze-screenshot" class="btn-scan btn-screenshot-scan hidden">
+                            <i class="fa-solid fa-eye"></i> Analyze Screenshot
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ── Scan Loader ── -->
+        <section id="scan-loader" class="scan-loader hidden">
+            <div class="loader-card">
+                <div class="radar-container">
+                    <div class="radar-circle"></div>
+                    <div class="radar-scan"></div>
+                    <i class="fa-solid fa-shield-virus radar-shield"></i>
+                </div>
+                <h3>Performing Deep Analysis</h3>
+                <p id="loader-current-step">Initializing security modules...</p>
+                <div class="steps-progress">
+                    <div class="step-item" id="step-lexical"><i class="fa-regular fa-circle"></i> Parsing URL structure</div>
+                    <div class="step-item" id="step-whois"><i class="fa-regular fa-circle"></i> Resolving WHOIS age</div>
+                    <div class="step-item" id="step-threat"><i class="fa-regular fa-circle"></i> Checking global threat feeds</div>
+                    <div class="step-item" id="step-ml"><i class="fa-regular fa-circle"></i> Evaluating ML ensemble models</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── Report Dashboard ── -->
+        <section id="report-container" class="report-container hidden">
+
+            <div class="report-header-row">
+                <div class="scanned-url-box">
+                    <span class="badge-scan-time">
+                        <i class="fa-regular fa-clock"></i> Analyzed in <span id="analysis-time">0</span>ms
+                    </span>
+                    <h2 id="report-url">https://example.com</h2>
+                    <p class="domain-host">Domain: <span id="report-domain">example.com</span></p>
+                </div>
+                <div class="action-buttons">
+                    <button id="btn-reanalyze" class="btn-secondary">
+                        <i class="fa-solid fa-rotate-right"></i> Re-scan
+                    </button>
+                </div>
+            </div>
+
+            <div class="report-grid">
+                <!-- Verdict -->
+                <div class="grid-card verdict-card">
+                    <h3><i class="fa-solid fa-gavel"></i> Verdict</h3>
+                    <div class="gauge-wrapper">
+                        <svg class="progress-ring" width="170" height="170">
+                            <circle class="progress-ring-bg" stroke="rgba(255,255,255,0.06)" stroke-width="12" fill="transparent" r="72" cx="85" cy="85"/>
+                            <circle id="progress-ring-value" stroke="#4f8ef7" stroke-width="12" fill="transparent" r="72" cx="85" cy="85"
+                                stroke-linecap="round"/>
+                        </svg>
+                        <div class="gauge-center">
+                            <span id="verdict-score" class="score-num">0%</span>
+                            <span class="score-label">Risk Score</span>
+                        </div>
+                    </div>
+                    <div id="verdict-badge" class="verdict-badge safe">
+                        <i class="fa-solid fa-circle-check"></i> Safe
+                    </div>
+                    <p id="verdict-summary" class="verdict-description">No threat indicators detected.</p>
+                </div>
+
+                <!-- ML Confidence -->
+                <div class="grid-card confidence-card">
+                    <h3><i class="fa-solid fa-brain"></i> ML Confidence Scores</h3>
+                    <div class="metric-row">
+                        <div class="metric-info">
+                            <span>XGBoost Classifier (Lexical)</span>
+                            <span id="score-xgb" class="metric-val">0%</span>
+                        </div>
+                        <div class="progress-bar-bg"><div id="bar-xgb" class="progress-bar-fill safe" style="width:0%"></div></div>
+                    </div>
+                    <div class="metric-row">
+                        <div class="metric-info">
+                            <span>DistilBERT (Sequence Model)</span>
+                            <span id="score-bert" class="metric-val">0%</span>
+                        </div>
+                        <div class="progress-bar-bg"><div id="bar-bert" class="progress-bar-fill safe" style="width:0%"></div></div>
+                    </div>
+                    <div class="metric-row">
+                        <div class="metric-info">
+                            <span>EfficientNet-B0 (Visual AI)</span>
+                            <span id="score-effnet" class="metric-val">0%</span>
+                        </div>
+                        <div class="progress-bar-bg"><div id="bar-effnet" class="progress-bar-fill safe" style="width:0%"></div></div>
+                    </div>
+                    <div class="metric-row">
+                        <div class="metric-info">
+                            <span>WHOIS Domain Reputation</span>
+                            <span id="score-whois" class="metric-val">0%</span>
+                        </div>
+                        <div class="progress-bar-bg"><div id="bar-whois" class="progress-bar-fill safe" style="width:0%"></div></div>
+                    </div>
+                    <div class="metric-row ensemble-row">
+                        <div class="metric-info">
+                            <strong>Weighted Ensemble Score</strong>
+                            <strong id="score-ensemble" class="metric-val">0%</strong>
+                        </div>
+                        <div class="progress-bar-bg"><div id="bar-ensemble" class="progress-bar-fill safe" style="width:0%"></div></div>
+                    </div>
+                </div>
+
+                <!-- Lexical Analysis -->
+                <div class="grid-card details-card">
+                    <h3><i class="fa-solid fa-code"></i> Lexical Analysis</h3>
+                    <ul class="lexical-flags-list" id="lexical-list">
+                        <li><i class="fa-solid fa-circle-check text-success"></i> Normal URL length</li>
+                        <li><i class="fa-solid fa-circle-check text-success"></i> No suspicious keywords</li>
+                        <li><i class="fa-solid fa-circle-check text-success"></i> Secure HTTPS</li>
+                        <li><i class="fa-solid fa-circle-check text-success"></i> No IP/obfuscation</li>
+                    </ul>
+                </div>
+
+                <!-- Domain Intel -->
+                <div class="grid-card domain-card">
+                    <h3><i class="fa-solid fa-server"></i> Domain Intel (WHOIS)</h3>
+                    <div class="whois-info-grid">
+                        <div class="whois-item">
+                            <span class="label">Registrar</span>
+                            <span id="whois-registrar" class="val">—</span>
+                        </div>
+                        <div class="whois-item">
+                            <span class="label">Domain Age</span>
+                            <span id="whois-age" class="val">—</span>
+                        </div>
+                        <div class="whois-item">
+                            <span class="label">SSL Certificate</span>
+                            <span id="whois-ssl" class="val verified"><i class="fa-solid fa-circle-check"></i> Valid SSL</span>
+                        </div>
+                        <div class="whois-item">
+                            <span class="label">Threat DB Status</span>
+                            <span id="threat-status" class="val safe"><i class="fa-solid fa-circle-check"></i> Clean</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Risk reasons -->
+            <div id="reasons-card" class="reasons-card hidden">
+                <div class="reasons-header">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <h3>Risk Breakdown &amp; Red Flags</h3>
+                </div>
+                <ul id="reasons-list"></ul>
+            </div>
+
+            <!-- Feedback -->
+            <div class="feedback-card">
+                <span><i class="fa-regular fa-thumbs-up" style="margin-right:0.35rem;"></i> Is this result accurate? Help improve our models:</span>
+                <div class="feedback-btns">
+                    <button class="btn-feedback correct" onclick="submitFeedback(true)">
+                        <i class="fa-regular fa-thumbs-up"></i> Accurate
+                    </button>
+                    <button class="btn-feedback incorrect" onclick="submitFeedback(false)">
+                        <i class="fa-regular fa-thumbs-down"></i> Incorrect
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── Feature Cards ── -->
+        <section class="features-strip">
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-brain"></i></div>
+                <h4>Ensemble ML Detection</h4>
+                <p>Combines XGBoost, DistilBERT NLP, and WHOIS reputation scoring to cross-validate threat signals for high-accuracy verdicts.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon violet"><i class="fa-solid fa-eye"></i></div>
+                <h4>Visual AI Scanning</h4>
+                <p>Upload a website screenshot — our OpenCV vision engine matches against brand templates to catch pixel-perfect phishing impersonation.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon cyan"><i class="fa-solid fa-satellite-dish"></i></div>
+                <h4>Live Threat Intelligence</h4>
+                <p>Auto-refreshes from OpenPhish feeds every 12 hours. Cross-references PhishTank &amp; 10,000+ domain whitelist in real time.</p>
+            </div>
+        </section>
+
+        <!-- ── Stats ── -->
+        <section id="stats-section" class="stats-section">
+            <div class="section-header">
+                <h2>Platform Activity</h2>
+                <span class="section-label">Live Stats</span>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+                    <div class="stat-number" id="stat-total-scans">12,843</div>
+                    <div class="stat-label">Total Scans</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon phishing"><i class="fa-solid fa-biohazard"></i></div>
+                    <div class="stat-number phishing" id="stat-phish">4,194</div>
+                    <div class="stat-label">Phishing Blocked</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon suspicious"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                    <div class="stat-number suspicious" id="stat-suspicious">1,484</div>
+                    <div class="stat-label">Suspicious Flagged</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon safe"><i class="fa-solid fa-shield-halved"></i></div>
+                    <div class="stat-number safe" id="stat-safe">7,167</div>
+                    <div class="stat-label">Safe Verified</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── History ── -->
+        <section id="history-section" class="history-section">
+            <div class="section-header">
+                <h2>Recent Community Scans</h2>
+                <span class="section-label">Last 10</span>
+            </div>
+            <div class="history-table-wrapper">
+                <table class="history-table">
+                    <thead>
+                        <tr>
+                            <th>Analyzed Target</th>
+                            <th>Verdict</th>
+                            <th>Risk Score</th>
+                            <th>Time</th>
+                        </tr>
+                    </thead>
+                    <tbody id="history-body"></tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ── Footer ── -->
+    <footer>
+        <div class="container">
+            <div class="footer-top">
+                <i class="fa-solid fa-shield-halved" style="color:var(--blue);"></i>
+                PhishGuard
+            </div>
+            <div class="footer-links">
+                <a href="#scanner">Scanner</a>
+                <a href="#stats-section">Statistics</a>
+                <a href="#history-section">History</a>
+                <a href="http://127.0.0.1:8000/docs" target="_blank">API Docs</a>
+            </div>
+            <p>© 2026 PhishGuard Security Platform · Powered by AI, Real-time Threat Intelligence &amp; Computer Vision</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

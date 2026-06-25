@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhishGuard Threat Center</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <i class="fa-solid fa-shield-halved logo-icon"></i>
+            <span>Phish<span>Guard</span></span>
+        </div>
+        <span class="version">v1.0</span>
+    </header>
+
+    <div class="main-container">
+        <!-- Target Info -->
+        <div class="target-box">
+            <div class="domain-info">
+                <span class="label">Current Tab Domain</span>
+                <span id="current-domain" class="domain-text">Resolving...</span>
+            </div>
+        </div>
+
+        <!-- Gauge Section -->
+        <div class="verdict-section">
+            <div class="gauge-container">
+                <svg class="ring" width="100" height="100">
+                    <circle class="ring-bg" stroke="#1c2538" stroke-width="8" fill="transparent" r="42" cx="50" cy="50"/>
+                    <circle id="ring-progress" stroke="#3b82f6" stroke-width="8" fill="transparent" r="42" cx="50" cy="50"/>
+                </svg>
+                <div class="gauge-inner">
+                    <span id="risk-score">0%</span>
+                </div>
+            </div>
+            <div class="verdict-label-box">
+                <div id="verdict-badge" class="verdict-badge scanning">Scanning</div>
+                <div id="verdict-description" class="verdict-desc">Analyzing URL threats...</div>
+            </div>
+        </div>
+
+        <!-- ML Model Confidence Mini Lists -->
+        <div class="confidence-section">
+            <div class="section-title">ML Ensemble breakdown</div>
+            <div class="bar-row">
+                <div class="bar-info"><span>XGBoost Lexical</span><span id="val-xgb">0%</span></div>
+                <div class="bar-bg"><div id="bar-xgb" class="bar-fill" style="width: 0%"></div></div>
+            </div>
+            <div class="bar-row">
+                <div class="bar-info"><span>DistilBERT Sequences</span><span id="val-bert">0%</span></div>
+                <div class="bar-bg"><div id="bar-bert" class="bar-fill" style="width: 0%"></div></div>
+            </div>
+            <div class="bar-row">
+                <div class="bar-info"><span>EfficientNet Screenshot</span><span id="val-effnet">0%</span></div>
+                <div class="bar-bg"><div id="bar-effnet" class="bar-fill" style="width: 0%"></div></div>
+            </div>
+        </div>
+
+        <!-- Flags checklist -->
+        <div class="flags-section">
+            <ul id="flags-list" class="flags-list">
+                <!-- Loaded dynamically -->
+            </ul>
+        </div>
+
+        <!-- Full Report Button -->
+        <button id="btn-full-report" class="btn-report">
+            <i class="fa-solid fa-square-poll-vertical"></i> Open Full Report Dashboard
+        </button>
+    </div>
+
+    <footer>
+        <i class="fa-solid fa-circle-check"></i> Real-time shielding active
+    </footer>
+
+    <script src="popup.js"></script>
+</body>
+</html>
